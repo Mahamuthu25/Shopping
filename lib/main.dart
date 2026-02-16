@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'detailscrean.dart';
 
 void main() {
   runApp(const MyApp());
@@ -6,6 +7,7 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+  
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +29,7 @@ class ProductGrid extends StatefulWidget {
 class _ProductGridState extends State<ProductGrid> {
   late List<Map<String, dynamic>> products;
   late List<Map<String, dynamic>> filteredProducts;
+  
 
   @override
   void initState() {
@@ -78,31 +81,37 @@ class _ProductGridState extends State<ProductGrid> {
       },
       {
         "name": "Camera",
-         "price": 1000,
-    "qty": 1,
+   
         "image":
             "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                  "price": 1000,
+    "qty": 1,
       },
       {
+          "qty": 1,
+           "price": 1000,
+  
         "name": "Speaker",
-         "price": 1000,
-    "qty": 1,
+      
         "image":
             "https://plus.unsplash.com/premium_photo-1681487739750-4d2c44fb1ede?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       },
       {
-        "name": "Bottle",
+    
          "price": 1000,
     "qty": 1,
         "image":
             "https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+
+              "name": "Bottle",
       },
       {  
-        "name": "Shoes Pro",
-         "price": 1000,
-    "qty": 1,
+      
         "image":
             "https://images.unsplash.com/photo-1637437757614-6491c8e915b5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0",
+         "name": "Shoes Pro",
+         "price": 1000,
+       "qty": 1,
       },
     ];
 
@@ -119,6 +128,7 @@ class _ProductGridState extends State<ProductGrid> {
           .toList();
     });
   }
+  
 
   @override
   Widget build(BuildContext context) {
@@ -154,111 +164,124 @@ class _ProductGridState extends State<ProductGrid> {
               ),
               itemCount: filteredProducts.length,
               itemBuilder: (context, index) {
-                final product = filteredProducts[index];
+                final product = filteredProducts[index];   
 
-                  final String name = product["name"]?.toString() ?? "";
+              final String name = product["name"]?.toString() ?? "";
+             final int price = product["price"] ?? 0;
+             final int qty = product["qty"] ?? 1;
+             final String image = product["image"] ?? "";
 
-final int price = int.tryParse(
-        product["price"]?.toString() ?? "0") ?? 0;
+                return InkWell(
+                   onTap: () {
+    Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => detailscrean(
+        name: name,
+        price: price,
+        qty: qty,
+        image: image,
+      ),
+    ),
+  );
+                   },
 
-final int qty = int.tryParse(
-        product["qty"]?.toString() ?? "1") ?? 1;
-
-
-                return Card(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 4,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: ClipRRect(
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(12),
-                          ),
-                          child: Image.network(
-                            filteredProducts[index]["image"]!,
-                            fit: BoxFit.cover,
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    elevation: 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(12),
+                            ),
+                            child: Image.network(
+                              filteredProducts[index]["image"]!,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
-                      ),
-                      Padding(
-  padding: const EdgeInsets.all(8),
-  child: Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-
-      // 🔹 LEFT → Name + Price
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            name,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-          "₹$price",
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: Colors.green,
-            ),
-          ),
-          const SizedBox(height: 6),
-
-          // 🔹 LEFT Qty text (like image)
-          Text(
-             "Qty $qty",
-            style: const TextStyle(fontSize: 13),
-          ),
-        ],
-      ),
-
-      // 🔹 RIGHT → - 1 +
-      Row(
-        children: [
-          IconButton(
-            icon: const Icon(Icons.remove),
-            onPressed: () {
-              setState(() {
-                  if ((product["qty"] as int) > 1) {
-      product["qty"] = (product["qty"] as int) - 1;
-                }
-              });
-            },
-          ),
-
-          Text(
-            qty.toString(),
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          IconButton(
-            icon: const Icon(Icons.add),
-            onPressed: () {
-              setState(() {
-                product["qty"] = qty + 1;
-
-              });
-            },
-          ),
-        ],
-      ),
-    ],
-  ),
-),
-
-                    ],
+                        Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                  
+                        // 🔹 LEFT → Name + Price
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                             Text(
+                            "₹$price",
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.green,
+                              ),
+                            ),
+                            Text(
+                              name,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                           
+                            const SizedBox(height: 6),
+                  
+                            // 🔹 LEFT Qty text (like image)
+                            Text(
+                               "Qty $qty",
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                          ],
+                        ),
+                  
+                        // 🔹 RIGHT → - 1 +
+                        Row(
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.remove),
+                              onPressed: () {
+                                setState(() {
+                    if ((product["qty"] as int) > 1) {
+                        product["qty"] = (product["qty"] as int) - 1;
+                  }
+                                });
+                              },
+                            ),
+                  
+                            Text(
+                              qty.toString(),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                  
+                            IconButton(
+                              icon: const Icon(Icons.add),
+                              onPressed: () {
+                                setState(() {
+                  product["qty"] = qty + 1;
+                  
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                      ],
+                    ),
                   ),
                 );
               },
