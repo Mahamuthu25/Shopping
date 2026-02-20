@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'detailscrean.dart';
+import 'detailscreen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -176,7 +176,7 @@ class _ProductGridState extends State<ProductGrid> {
     Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => detailscrean(
+      builder: (context) => detailscreen(
         name: name,
         price: price,
         qty: qty,

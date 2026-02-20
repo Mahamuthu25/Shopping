@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-class detailscrean extends StatelessWidget {
+class detailscreen extends StatelessWidget {
   final String name;
   final int price;
   final int qty;
   final String image;
 
-  const detailscrean({
+  const detailscreen({
     super.key,
     required this.name,
     required this.price,
